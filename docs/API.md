@@ -21,7 +21,7 @@ Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endp
 | GET/PATCH | `/admin/users[/:id]` | Admin | List users or change ban status |
 | GET/PATCH | `/admin/texts[/:id]` | Admin | List or change text status; list accepts `status` |
 | GET/PATCH | `/admin/flags[/:id]` | Admin | List or review flags; list accepts `status` |
-| GET | `/admin/metrics` | Admin | Live room and socket counts |
+| GET | `/admin/metrics` | Admin | Live room summaries and socket counts |
 
 Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgement callbacks except `time:ping` and `race:signal`.
 
@@ -31,7 +31,7 @@ Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgemen
 | Client → server | `room:quick`, `room:join` | `{mode}` or `{code}` |
 | Client → server | `room:start`, `room:kick`, `room:mode` | Host starts, kicks `{id}`, or selects `{mode}` |
 | Server → client | `room:state` | Room status, racers, host, `startAt` |
-| Server → client | `race:start` | `{raceId, text, startAt}` |
+| Server → client | `race:start` | `{raceId, text, startAt}`; reconnects also include the current racer’s server-received `resume` state (typed text, next sequence and done status) |
 | Client → server | `race:keys` | `{raceId, seq, keys:[{k,t}]}` |
 | Client → server | `race:signal` | `{type:'paste'|'blur'|'focus'}` |
 | Server → client | `race:progress` | Changed `{userId,pos,wpm,done}` racers |
