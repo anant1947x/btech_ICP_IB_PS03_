@@ -7,3 +7,4 @@
 This file records the prompts actually supplied in this session; it does not invent a team prompt history.
 4. “complete the remaning thing” — added saved-run ghosts, personal bests, weak-key statistics, host mode controls, admin user and replay tools, timing checks, leaderboard pagination, and load-test tooling; remaining limitations are documented in the README.
 5. “complete anti cheat and profiles and leaderboards” — reviewed flag signals, ranking eligibility, full-history profile statistics, pagination and flag-review reconciliation.
+6. “implement more features” — added browser-saved themes, typing font size and optional key sounds.
