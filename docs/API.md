@@ -1,6 +1,6 @@
 # API and socket events
 
-Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endpoints. Success responses are `{ success: true, data }`; errors are `{ success: false, error: { code, message, details? } }`.
+Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endpoints. Success responses are `{ success: true, data }`; errors are `{ success: false, error: { code, message, details? } }`. Admin lists, active texts, weak keys, profile history, and leaderboards support `page` and `limit`; admin lists also support `search` and `sort` (`createdAt` or `-createdAt`). Profile aggregates exclude flagged and unfinished results. Leaderboard eligibility requires ten unflagged completed races across all modes, and results are then filtered by mode and period.
 
 | Method | Path | Access | Purpose |
 | --- | --- | --- | --- |
