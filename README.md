@@ -2,6 +2,17 @@
 
 A multiplayer typing arena using React, Express, Socket.IO and MongoDB. The server replays keystrokes and derives race progress and scores; clients never submit WPM.
 
+## Review responsibilities
+
+The following assignments identify who is responsible for reviewing and explaining each area. The linked commits retain their original Git authorship; this table does not claim that the reviewer authored them.
+
+| GitHub account | Assigned commits | Review responsibility |
+| --- | --- | --- |
+| anant1947x | [e54ce9e](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/e54ce9e001e26675d0f30b7da6287aa91411abb3), [51fca44](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/51fca444f51a01210fe29d42ea17744da134d311) | Project setup, configuration and documentation |
+| vikashsisodia-debugger | [e0dd59a](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/e0dd59a9258c5f9458c74433965b9d2f82a5428e), [eb65d4a](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/eb65d4a1ab43c8e11207e129da5cc1d8712799cd) | Backend, rooms, persistence, API collection and load-test scripts |
+| gargisaraswat-1324 | [abf1e6b](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/abf1e6b3b6499a797f23872503e78c38d552f510), [96d6cc3](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/96d6cc38e6b0082c1624f7a5be18e61969c32b26) | Scoring, anti-cheat, ghosts, moderation and analytics |
+| anshika-varsh | [b6d4b7d](https://github.com/anant1947x/btech_ICP_IB_PS03_/commit/b6d4b7d5cf0de1bd4d9e4f0b2ee204c2c90859de) | Race lobby, typing interface and styling |
+
 ## Local setup
 
 Requirements: Node.js 20+, npm, and a running MongoDB server. From the repository root:
