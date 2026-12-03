@@ -5,3 +5,4 @@
 3. “make the full project and push to github from all id” — continued implementation, testing and preparation for GitHub delivery.
 
 This file records the prompts actually supplied in this session; it does not invent a team prompt history.
+4. “complete the remaning thing” — added saved-run ghosts, personal bests, weak-key statistics, host mode controls, admin user and replay tools, timing checks, leaderboard pagination, and load-test tooling; remaining limitations are documented in the README.
