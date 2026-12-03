@@ -1,0 +1,7 @@
+# Prompts used
+
+1. The project request supplied the TypeRace feature brief, attached examination statement and target repository, and asked for implementation and GitHub history. This produced the initial scaffold and implementation plan.
+2. “make the workflow first” — produced `WORKFLOW.md` with milestones, checks and a truthful contribution policy.
+3. “make the full project and push to github from all id” — continued implementation, testing and preparation for GitHub delivery.
+
+This file records the prompts actually supplied in this session; it does not invent a team prompt history.
