@@ -1,0 +1,34 @@
+# API and socket events
+
+Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endpoints. Success responses are `{ success: true, data }`; errors are `{ success: false, error: { code, message, details? } }`.
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| POST | `/auth/register` | Public | Register with username, email, password |
+| POST | `/auth/login` | Public | Sign in |
+| POST | `/auth/guest` | Public | Short-lived guest token |
+| POST | `/rooms` | Racer | Create a private room |
+| GET | `/rooms/:code` | Authenticated | Room state |
+| GET | `/races/:id` | Public | Stored race result |
+| GET | `/races/:id/replay/:userId` | Racer/admin | Stored keystrokes |
+| GET | `/users/:username/stats` | Public | Profile and recent races |
+| GET | `/leaderboard?period=daily&mode=QUOTE` | Public | Rankings (`daily`, `weekly`, `all`) |
+| POST | `/texts` | Racer | Submit text for moderation |
+| GET/PATCH | `/admin/texts[/:id]` | Admin | List or change text status |
+| GET/PATCH | `/admin/flags[/:id]` | Admin | List or review flags |
+| GET | `/admin/metrics` | Admin | Live room and socket counts |
+
+Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgement callbacks except `time:ping` and `race:signal`.
+
+| Direction | Event | Data |
+| --- | --- | --- |
+| Client → server | `time:ping` | `{t0}`; server replies with `time:pong {t0, serverNow}` |
+| Client → server | `room:quick`, `room:join` | `{mode}` or `{code}` |
+| Client → server | `room:start`, `room:kick` | Host starts or sends `{id}` |
+| Server → client | `room:state` | Room status, racers, host, `startAt` |
+| Server → client | `race:start` | `{raceId, text, startAt}` |
+| Client → server | `race:keys` | `{raceId, seq, keys:[{k,t}]}` |
+| Client → server | `race:signal` | `{type:'paste'|'blur'|'focus'}` |
+| Server → client | `race:progress` | Changed `{userId,pos,wpm,done}` racers |
+| Server → client | `race:result` | Race ID and result participants |
+| Server → client | `room:error` | `{message}` |
