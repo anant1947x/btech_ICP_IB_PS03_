@@ -10,3 +10,4 @@ test('flags regular 400 WPM bot but not a varied human',()=>{const bot=Array.fro
 
 test('flags batches whose timestamps are inconsistent with receipt time',()=>{const keys=[{k:'a',t:500}];assert.ok(analyse(keys,replay('a',keys),{timeMismatch:true}).reasons.includes('TIME_MISMATCH'));assert.equal(analyse(keys,replay('a',keys),{timeMismatch:true}).flagged,true)});
 test('replays line breaks as characters in multiline texts',()=>{const r=replay('a\nb',[{k:'a',t:300},{k:'\n',t:600},{k:'b',t:900}]);assert.equal(r.done,true);assert.equal(r.typed,'a\nb');assert.equal(r.totalCharKeystrokes,3)});
+test('WPM trend uses elapsed seconds and the server replay',async()=>{const {wpmSeries}=await import('../src/services/scoring.js');const points=wpmSeries('ab',[{k:'a',t:500},{k:'b',t:2500}]);assert.deepEqual(points,[{second:1,wpm:12},{second:2,wpm:6},{second:2.5,wpm:9.6}]);});
