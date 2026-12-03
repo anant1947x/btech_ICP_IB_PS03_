@@ -9,6 +9,7 @@ export function analyse(keys, result, options = {}) {
     if (right - left + 1 > 50 && !reasons.includes('SPEED_CEILING')) add('SPEED_CEILING', 0, true);
   }
   const counts = new Map(); for (const key of chars) counts.set(key.t, (counts.get(key.t) || 0) + 1);
+  if (options.timeMismatch) add('TIME_MISMATCH', 0, true);
   if (options.paste || [...counts.values()].some(n => n > 20)) add('PASTE', 0, true);
   const gaps = chars.slice(1).map((k, i) => k.t - chars[i].t);
   if (chars.length >= 50) { const mean = gaps.reduce((a,b)=>a+b,0)/gaps.length; const sd = Math.sqrt(gaps.reduce((a,b)=>a+(b-mean)**2,0)/gaps.length); if (sd < 12) add('LOW_VARIANCE', .6); }

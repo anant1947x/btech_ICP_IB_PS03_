@@ -7,3 +7,5 @@ test('scores the example at 68 WPM and 96.2% accuracy',()=>{let keys=[];for(let 
 test('does not count backspace as a character',()=>{const r=replay('hi',[{k:'h',t:500},{k:'Backspace',t:700},{k:'h',t:900},{k:'i',t:1500}]);assert.equal(r.totalCharKeystrokes,3);});
 test('reports unfinished runs',()=>assert.equal(replay('abc',[{k:'a',t:400}]).done,false));
 test('flags regular 400 WPM bot but not a varied human',()=>{const bot=Array.from({length:100},(_,i)=>({k:'a',t:200+i*30}));assert.equal(analyse(bot,replay('a'.repeat(100),bot)).flagged,true);const human=Array.from({length:100},(_,i)=>({k:'a',t:500+i*220+(i%3)*40}));assert.equal(analyse(human,replay('a'.repeat(100),human)).flagged,false);});
+
+test('flags batches whose timestamps are inconsistent with receipt time',()=>{const keys=[{k:'a',t:500}];assert.ok(analyse(keys,replay('a',keys),{timeMismatch:true}).reasons.includes('TIME_MISMATCH'));assert.equal(analyse(keys,replay('a',keys),{timeMismatch:true}).flagged,true)});
