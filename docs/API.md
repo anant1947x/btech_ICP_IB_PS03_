@@ -4,6 +4,7 @@ Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endp
 
 | Method | Path | Access | Purpose |
 | --- | --- | --- | --- |
+| GET | `/stats/live` | Public | Connected racers in rooms and room count |
 | POST | `/auth/register` | Public | Register with username, email, password |
 | POST | `/auth/login` | Public | Sign in |
 | POST | `/auth/guest` | Public | Short-lived guest token |
@@ -18,8 +19,8 @@ Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endp
 | GET | `/texts/:id/ghost?source=personal` | Racer | Saved personal or top-run keystrokes |
 | GET | `/users/me/weak-keys` | Racer | Per-key error statistics |
 | GET/PATCH | `/admin/users[/:id]` | Admin | List users or change ban status |
-| GET/PATCH | `/admin/texts[/:id]` | Admin | List or change text status |
-| GET/PATCH | `/admin/flags[/:id]` | Admin | List or review flags |
+| GET/PATCH | `/admin/texts[/:id]` | Admin | List or change text status; list accepts `status` |
+| GET/PATCH | `/admin/flags[/:id]` | Admin | List or review flags; list accepts `status` |
 | GET | `/admin/metrics` | Admin | Live room and socket counts |
 
 Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgement callbacks except `time:ping` and `race:signal`.
@@ -34,5 +35,5 @@ Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgemen
 | Client → server | `race:keys` | `{raceId, seq, keys:[{k,t}]}` |
 | Client → server | `race:signal` | `{type:'paste'|'blur'|'focus'}` |
 | Server → client | `race:progress` | Changed `{userId,pos,wpm,done}` racers |
-| Server → client | `race:result` | Race ID and result participants |
+| Server → client | `race:result` | Race ID and result participants with server-derived WPM trend |
 | Server → client | `room:error` | `{message}` |
