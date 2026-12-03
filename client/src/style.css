@@ -12,3 +12,4 @@
 .result-chart{border-top:1px solid var(--border);margin-top:22px;padding-top:22px}.result-chart h2{margin-bottom:6px}
 .live-count{color:#a4a9b4;white-space:nowrap}
 .share-message{overflow-wrap:anywhere;margin:10px 0}
+.submission-preview{background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:16px;margin:18px 0;overflow-wrap:anywhere;white-space:pre-wrap}.submission-preview p{font:16px/1.6 'DM Mono',monospace;margin:10px 0 0;color:var(--text)}
