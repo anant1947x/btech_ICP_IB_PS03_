@@ -8,10 +8,10 @@ Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endp
 | POST | `/auth/register` | Public | Register with username, email, password |
 | POST | `/auth/login` | Public | Sign in |
 | POST | `/auth/guest` | Public | Short-lived guest token |
-| POST | `/rooms` | Racer | Create a private room |
+| POST | `/rooms` | Racer | Create a private room; code and settings survive server restarts |
 | GET | `/rooms/:code` | Authenticated | Room state |
 | GET | `/races/:id` | Public | Stored race result |
-| GET | `/races/:id/replay/:userId` | Racer/admin | Stored keystrokes |
+| GET | `/races/:id/replay/:userId` | Racer/admin | Stored keystrokes; returns 404 if unavailable or expired |
 | GET | `/users/:username/stats` | Public | Profile and recent races |
 | GET | `/leaderboard?period=daily&mode=QUOTE` | Public | Rankings (`daily`, `weekly`, `all`) |
 | POST | `/texts` | Racer | Submit text for moderation |
@@ -37,3 +37,5 @@ Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgemen
 | Server → client | `race:progress` | Changed `{userId,pos,wpm,done}` racers |
 | Server → client | `race:result` | Race ID and result participants with server-derived WPM trend |
 | Server → client | `room:error` | `{message}` |
+
+New registered-racer replays expire after 30 days through a MongoDB TTL index unless pinned as a personal best. Existing embedded replays remain readable and are not automatically migrated. Live races do not survive a server restart.

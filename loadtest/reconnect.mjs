@@ -1,5 +1,5 @@
 // Run only against a seeded test instance: API=http://localhost:5000 node loadtest/reconnect.mjs
-// This opens an in-memory room using the two documented demo accounts; it does not finish or save a race.
+// This creates a private room record using the two documented demo accounts; it does not finish or save a race.
 import assert from 'node:assert/strict';
 import { io } from 'socket.io-client';
 const api=process.env.API||'http://localhost:5000';

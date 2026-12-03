@@ -10,3 +10,4 @@ This file records the prompts actually supplied in this session; it does not inv
 6. “implement more features” — added browser-saved themes, typing font size and optional key sounds.
 7. “add more features and add more commits atleast 5-6” — added practice results, race charts, leaderboard search, live activity, profile links and moderation filters.
 8. “check in pdf if any important feature is left then implement it and update read me” — added room capacity selection, server-verified reconnect state, host handoff, submission preview/validation and admin live-room summaries.
+9. “complement rest of work” — persisted private room settings, added TTL-managed replays with personal-best retention and performed a longer isolated load test.

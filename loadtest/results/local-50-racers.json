@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-03",
+  "scope": "Local single-server test against local MongoDB; not a deployment or internet-latency measurement",
+  "command": "API=http://localhost:5093 ROUNDS=50 node loadtest/race.mjs",
+  "racers": 50,
+  "rooms": 7,
+  "samples": 2500,
+  "p50Ms": 101,
+  "p95Ms": 103,
+  "maxMs": 105,
+  "errors": 0
+}

@@ -45,7 +45,7 @@ The browser sends batches of character and Backspace events every 200 ms. The so
 ## Implemented features
 
 - Registration, login, guest tokens, role checks, and socket authentication.
-- Public matchmaking, private invite codes, configurable room capacity, host mode/start/kick controls, reconnect grace period, countdown, and live progress. Reloading during the grace period restores the last server-received input and sequence number.
+- Public matchmaking, private invite codes and settings stored in MongoDB, configurable room capacity, host mode/start/kick controls, reconnect grace period, countdown, and live progress. Reloading during the grace period restores the last server-received input and sequence number.
 - Server-side replay, net/gross WPM and accuracy, sequence buffering, rate and input limits, and anti-cheat flags.
 - Text submission with preview and client/server validation, moderation, profiles, daily/weekly/all-time mode leaderboard, and demo data.
 - Local practice with WPM, accuracy and time, saved-run ghosts, a weak-key view, responsive layout, and admin text, flag and user controls, plus a live-room overview.
@@ -56,12 +56,14 @@ The browser sends batches of character and Backspace events every 200 ms. The so
 
 The server replays validated character and backspace batches. Speed above the configured ceiling, bursts above 300 WPM, reported paste or more than 20 identical character timestamps, and timestamps more than five seconds behind receipt cause hard flags. Low timing variance adds 0.6, a sequence gap 0.5, typing while blurred 0.4, and a first character under 120 ms 0.3; a weighted total of at least 0.8 is flagged. Only received events can be checked: client-reported times and browser signals remain untrusted, and unusually poor connections can trigger timing flags. An admin can inspect the recorded reasons and replay and confirm or dismiss a flag.
 
-Profile aggregates use all completed, unflagged races; recent pages include flagged and unfinished results. Admin review rebuilds the affected racer's personal-best and weak-key views from eligible recorded races. New races retain their text snapshot so later edits do not change historical key statistics. For older race records without a snapshot, the current text is used when rebuilding statistics.
+Profile aggregates use all completed, unflagged races; recent pages include flagged and unfinished results. Admin review rebuilds the affected racer's personal-best and weak-key views from eligible recorded races. New races retain their text snapshot and compact per-key statistics so later edits or replay expiry do not change historical key statistics. New registered-racer replays are stored separately with a SHA-256 checksum and a 30-day MongoDB TTL; personal-best replays are pinned without expiry and superseded bests resume their original expiry. For older race records without a snapshot, the current text is used when rebuilding statistics. Existing embedded replays remain readable but are not automatically migrated or deleted.
 
 Leaderboard eligibility requires at least ten completed, unflagged races across all modes and dates. Rankings then use the best eligible result in the selected mode and rolling period. Guests, flagged and unfinished results, and banned accounts are excluded; the signed-in user's rank is pinned when eligible.
 
 ## Load-test smoke check
 
-After seeding, run `API=http://localhost:5000 node loadtest/race.mjs` against a test instance.
+Run `API=http://localhost:5000 ROUNDS=50 node loadtest/race.mjs` against a seeded test instance. A local run on December 3, 2026 measured p95 103 ms across 2,500 samples from 50 racers in seven rooms, with no reported errors; an earlier shorter run measured 198 ms. These short local tests did not complete full races or measure production or internet latency. The recorded local result is in `loadtest/results/local-50-racers.json`.
+
+Private-room codes and settings survive a server restart, but an in-progress race is interrupted because live state is in memory. A solo race needs a previously verified run to show a recorded ghost. Existing embedded replays are not yet TTL-managed. The project still needs deployment, a recorded demo and production-representative performance testing. See [docs/DEMO.md](docs/DEMO.md) for a recording checklist.
 
 The project includes [a Postman collection](docs/TypeRace.postman_collection.json), [socket and API notes](docs/API.md), and a bot demonstration script (`server/scripts/bot.js`).
