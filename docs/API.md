@@ -8,10 +8,11 @@ Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endp
 | POST | `/auth/register` | Public | Register with username, email, password |
 | POST | `/auth/login` | Public | Sign in |
 | POST | `/auth/guest` | Public | Short-lived guest token |
+| POST | `/auth/logout` | Auth | Revoke the current token and close its active sockets |
 | POST | `/rooms` | Racer | Create a private room; code and settings survive server restarts |
 | GET | `/rooms/:code` | Authenticated | Room state |
 | GET | `/races/:id` | Public | Stored race result |
-| GET | `/races/:id/replay/:userId` | Racer/admin | Stored keystrokes; returns 404 if unavailable or expired |
+| GET | `/races/:id/replay/:userId` | Owner/admin | Stored keystrokes; returns 404 if unavailable or expired |
 | GET | `/users/:username/stats` | Public | Profile and recent races |
 | GET | `/leaderboard?period=daily&mode=QUOTE` | Public | Rankings (`daily`, `weekly`, `all`) |
 | POST | `/texts` | Racer | Submit text for moderation |

@@ -1,20 +1,33 @@
 import jwt from 'jsonwebtoken';
-import { User } from '../models/index.js';
+import crypto from 'node:crypto';
+import { User, RevokedToken } from '../models/index.js';
 import { fail, wrap } from './errors.js';
+
+export const tokenHash = token => crypto.createHash('sha256').update(token).digest('hex');
+
+export async function verifyToken(token, secret) {
+  let actor;
+  try {
+    actor = jwt.verify(token, secret);
+    if (!actor.exp) throw new Error('Token has no expiry');
+  } catch {
+    throw fail(401, 'UNAUTHENTICATED', 'Please sign in');
+  }
+  if (await RevokedToken.exists({ _id: tokenHash(token) })) {
+    throw fail(401, 'UNAUTHENTICATED', 'Please sign in');
+  }
+  if (actor.role !== 'GUEST') {
+    const user = await User.findById(actor.id);
+    if (!user || user.isBanned) throw fail(403, 'FORBIDDEN', 'Account unavailable');
+    actor.role = user.role;
+  }
+  return actor;
+}
 
 export function authenticate(secret) {
   return wrap(async (req, res, next) => {
-    try {
-      req.actor = jwt.verify((req.headers.authorization || '').replace(/^Bearer /, ''), secret);
-    } catch {
-      throw fail(401, 'UNAUTHENTICATED', 'Please sign in');
-    }
-
-    if (req.actor.role !== 'GUEST') {
-      const user = await User.findById(req.actor.id);
-      if (!user || user.isBanned) throw fail(403, 'FORBIDDEN', 'Account unavailable');
-      req.actor.role = user.role;
-    }
+    req.token = (req.headers.authorization || '').replace(/^Bearer /, '');
+    req.actor = await verifyToken(req.token, secret);
     next();
   });
 }
