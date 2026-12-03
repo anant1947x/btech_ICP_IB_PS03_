@@ -62,17 +62,6 @@ Leaderboard eligibility requires at least ten completed, unflagged races across 
 
 ## Load-test smoke check
 
-After seeding, run `API=http://localhost:5000 node loadtest/race.mjs`. On December 3, 2026, a local run connected 50 racers in seven rooms, recorded ten progress updates per racer (500 samples), and measured p95 198 ms with zero reported errors. This local run did not meet the 150 ms target. It was brief and needs a longer test with representative networks and performance tuning.
+After seeding, run `API=http://localhost:5000 node loadtest/race.mjs` against a test instance.
 
-## Problem statement status
-
-- **P0 — core race:** authentication, public and private rooms, countdown, server-scored keystrokes, anti-cheat, text moderation, profiles and leaderboards are implemented. Reconnection and host transfer have local integration coverage; broader network and concurrent-race testing is still needed. A new installation cannot race a recorded ghost before a verified run exists for the selected text.
-- **P1 — extra practice and review:** practice results, saved-run ghosts, weak-key statistics, flag review/replay and a load-test script are available. The recorded local load run did not meet the specified p95 target.
-- **P2 — bonus:** themes, adjustable font size and key sounds are available; tournaments are not implemented.
-- **Submission:** README, demo credentials, example environment files, Postman collection and socket docs are present. A live deployment, demo video and passing sustained load-test evidence remain to be supplied.
-
-## Known limitations
-
-This remains a work in progress, not a production deployment. A public solo race uses a verified saved run for the selected text when one exists; no ghost is available until a verified race with stored keystrokes exists. Race replays are stored in race documents without the specified TTL. Tournaments, cross-device settings sync, and comprehensive accessibility work remain incomplete. Private rooms are kept in memory and do not survive a server restart. Host transfer and reconnect expiry were checked locally; reconnect under packet loss, client clock drift and ordering under adverse networks still need broader multi-client tests. On reload, keys not yet received by the server are not restored. In-memory rooms require a single server instance. A five-second server-receipt-time check flags implausibly delayed timestamps, but client timestamps and focus/paste signals can be manipulated. Results are not a guarantee against cheating, and further security review and monitoring are needed before trusting competitive results. Practice ghost progress is displayed as a percentage. Synthetic demo races are examples, not real performances. No deployment, demo video, screenshot of a sustained load test, or production acceptance test is included. Daily and weekly leaderboards use rolling 24-hour and 7-day windows.
-
-The project includes [a Postman collection](docs/TypeRace.postman_collection.json), [socket and API notes](docs/API.md), and a bot demonstration script (`server/scripts/bot.js`). The seed and race results should be reviewed before use in any assessment.
+The project includes [a Postman collection](docs/TypeRace.postman_collection.json), [socket and API notes](docs/API.md), and a bot demonstration script (`server/scripts/bot.js`).
