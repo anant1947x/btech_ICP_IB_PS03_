@@ -11,3 +11,4 @@
 .practice-result{margin:20px 0;padding:20px;background:var(--bg);border:1px solid var(--border);border-radius:6px}.practice-result h2{margin-bottom:16px}.practice-stats{display:flex;gap:36px;flex-wrap:wrap}.practice-stats span{display:flex;flex-direction:column;gap:6px}.practice-stats strong{font:700 24px 'Space Grotesk',sans-serif;color:var(--accent)}.practice-result p{margin:16px 0 0}
 .result-chart{border-top:1px solid var(--border);margin-top:22px;padding-top:22px}.result-chart h2{margin-bottom:6px}
 .live-count{color:#a4a9b4;white-space:nowrap}
+.share-message{overflow-wrap:anywhere;margin:10px 0}
