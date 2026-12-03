@@ -7,3 +7,9 @@ const raceSchema = new Schema({roomCode:String,textId:{type:Schema.Types.ObjectI
 raceSchema.index({'participants.userId':1,startAt:-1});
 export const Race = model('Race',raceSchema);
 export const Flag = model('Flag',new Schema({raceId:{type:Schema.Types.ObjectId,ref:'Race'},userId:Schema.Types.ObjectId,username:String,reasons:[String],score:Number,status:{type:String,default:'OPEN'},reviewedBy:Schema.Types.ObjectId},{timestamps:true}));
+const personalBestSchema=new Schema({userId:{type:Schema.Types.ObjectId,required:true},textId:{type:Schema.Types.ObjectId,required:true},netWpm:Number,raceId:{type:Schema.Types.ObjectId,ref:'Race'}},{timestamps:true});
+personalBestSchema.index({userId:1,textId:1},{unique:true});
+export const PersonalBest=model('PersonalBest',personalBestSchema);
+const keyStatSchema=new Schema({userId:{type:Schema.Types.ObjectId,required:true},key:{type:String,required:true},presses:{type:Number,default:0},errors:{type:Number,default:0}});
+keyStatSchema.index({userId:1,key:1},{unique:true});
+export const KeyStat=model('KeyStat',keyStatSchema);
