@@ -14,6 +14,10 @@ Base URL: `/api/v1`. Send `Authorization: Bearer <token>` for authenticated endp
 | GET | `/users/:username/stats` | Public | Profile and recent races |
 | GET | `/leaderboard?period=daily&mode=QUOTE` | Public | Rankings (`daily`, `weekly`, `all`) |
 | POST | `/texts` | Racer | Submit text for moderation |
+| GET | `/texts/active?mode=QUOTE` | Racer | List texts for practice |
+| GET | `/texts/:id/ghost?source=personal` | Racer | Saved personal or top-run keystrokes |
+| GET | `/users/me/weak-keys` | Racer | Per-key error statistics |
+| GET/PATCH | `/admin/users[/:id]` | Admin | List users or change ban status |
 | GET/PATCH | `/admin/texts[/:id]` | Admin | List or change text status |
 | GET/PATCH | `/admin/flags[/:id]` | Admin | List or review flags |
 | GET | `/admin/metrics` | Admin | Live room and socket counts |
@@ -24,7 +28,7 @@ Socket.IO handshake: `{ auth: { token } }`. Client events support acknowledgemen
 | --- | --- | --- |
 | Client → server | `time:ping` | `{t0}`; server replies with `time:pong {t0, serverNow}` |
 | Client → server | `room:quick`, `room:join` | `{mode}` or `{code}` |
-| Client → server | `room:start`, `room:kick` | Host starts or sends `{id}` |
+| Client → server | `room:start`, `room:kick`, `room:mode` | Host starts, kicks `{id}`, or selects `{mode}` |
 | Server → client | `room:state` | Room status, racers, host, `startAt` |
 | Server → client | `race:start` | `{raceId, text, startAt}` |
 | Client → server | `race:keys` | `{raceId, seq, keys:[{k,t}]}` |
