@@ -9,3 +9,4 @@ test('reports unfinished runs',()=>assert.equal(replay('abc',[{k:'a',t:400}]).do
 test('flags regular 400 WPM bot but not a varied human',()=>{const bot=Array.from({length:100},(_,i)=>({k:'a',t:200+i*30}));assert.equal(analyse(bot,replay('a'.repeat(100),bot)).flagged,true);const human=Array.from({length:100},(_,i)=>({k:'a',t:500+i*220+(i%3)*40}));assert.equal(analyse(human,replay('a'.repeat(100),human)).flagged,false);});
 
 test('flags batches whose timestamps are inconsistent with receipt time',()=>{const keys=[{k:'a',t:500}];assert.ok(analyse(keys,replay('a',keys),{timeMismatch:true}).reasons.includes('TIME_MISMATCH'));assert.equal(analyse(keys,replay('a',keys),{timeMismatch:true}).flagged,true)});
+test('replays line breaks as characters in multiline texts',()=>{const r=replay('a\nb',[{k:'a',t:300},{k:'\n',t:600},{k:'b',t:900}]);assert.equal(r.done,true);assert.equal(r.typed,'a\nb');assert.equal(r.totalCharKeystrokes,3)});
